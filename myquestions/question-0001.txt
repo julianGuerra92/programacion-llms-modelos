@@ -1,0 +1,17 @@
+Reto 1: Extracción de Metadatos y Pivot Tables (Enfoque: Pandas)
+
+El Problema:
+Trabajas en el equipo de analítica de un e-commerce. Los registros de los productos vienen con una columna de texto "sucia" llamada specs que contiene información mezclada sobre el color y la talla (ejemplo: "Color: Rojo | Talla: M"). Necesitas extraer esta información y estructurar los datos para saber cuántos productos hay disponibles por cada combinación de talla y color.
+
+Tu Misión:
+Escribe una función llamada procesar_especificaciones(df) que realice lo siguiente:
+
+ - Extraiga el color y la talla de la columna specs utilizando métodos de strings de pandas (.str.extract() o .str.split()) y cree dos nuevas columnas: color y talla.
+
+ - Elimine la columna original specs y filtre cualquier fila que contenga valores nulos en las nuevas columnas creadas.
+
+ - Utilice pd.pivot_table() para crear una tabla dinámica donde las filas (índice) sean los colores, las columnas sean las tallas, y los valores representen el conteo de productos.
+
+ - Rellene los valores nulos generados en la tabla dinámica con 0 (ya que representan cero productos de esa combinación).
+
+ - Devuelva el DataFrame de la tabla dinámica resultante.

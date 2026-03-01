@@ -1,0 +1,17 @@
+Reto 3: Regresión Multiobjetivo y Transformación Cuantílica (Enfoque: Sklearn)
+
+El Problema:
+Estás desarrollando el software para un brazo robótico industrial. El modelo no debe predecir un solo valor, sino dos coordenadas continuas al mismo tiempo (X e Y) basándose en las lecturas de varios sensores. Además, los datos de los sensores tienen valores atípicos severos y distribuciones extrañas, por lo que un escalado estándar no funcionará bien.
+
+Tu Misión:
+Escribe una función llamada entrenar_brazo_robotico(X, y) que realice lo siguiente:
+
+ - Reciba una matriz de características X y un vector objetivo y que contiene dos columnas numéricas (coordenadas X e Y).
+
+ - Construya un Pipeline de sklearn que comience aplicando un QuantileTransformer (con output_distribution='normal' y random_state=42) para forzar que los datos de los sensores sigan una distribución gaussiana, mitigando el efecto de los valores extremos.
+
+ - El segundo paso del pipeline debe ser un modelo KNeighborsRegressor configurado con n_neighbors=5. (Nota: KNN soporta nativamente la regresión multiobjetivo).
+
+ - Entrene el pipeline completo utilizando las matrices X e y.
+
+ - Devuelva el objeto Pipeline ya entrenado.

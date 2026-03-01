@@ -1,0 +1,17 @@
+Reto 4: SVM Lineal y Área bajo la Curva Precision-Recall (Enfoque: Sklearn)
+
+El Problema:
+Trabajas en un banco detectando fraudes en tarjetas de crédito. Tu dataset está brutalmente desbalanceado (solo el 0.1% son fraudes). En estos casos, la métrica ROC-AUC suele ser muy optimista y engañosa. Quieres entrenar una Máquina de Vectores de Soporte (SVM) y evaluarla usando el Área bajo la Curva Precision-Recall (PR-AUC), también conocida como Average Precision.
+
+Tu Misión:
+Escribe una función llamada evaluar_fraude_prauc(X_train, X_test, y_train, y_test) que realice lo siguiente:
+
+ - Instancie un modelo LinearSVC (Support Vector Classifier lineal) asegurándose de configurar class_weight='balanced' y random_state=42.
+
+ - Entrene el modelo utilizando los datos de entrenamiento (X_train, y_train).
+
+ - En lugar de predecir la clase final, utilice el método .decision_function(X_test) del modelo para obtener los puntajes de confianza continuos para el conjunto de prueba.
+
+ - Utilice la función average_precision_score de sklearn.metrics para calcular el PR-AUC comparando las etiquetas reales (y_test) con los puntajes de confianza obtenidos.
+
+ - Devuelva un diccionario con dos claves: 'modelo' (el objeto LinearSVC entrenado) y 'pr_auc' (el puntaje float obtenido).

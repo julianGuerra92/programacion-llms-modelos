@@ -1,0 +1,17 @@
+Reto 2: Remuestreo Temporal y Suavizado Exponencial (Enfoque: Pandas)
+
+El Problema:
+Estás analizando la carga de CPU de un servidor en la nube. Los sensores envían datos en intervalos irregulares (algunos cada minuto, otros cada 5 minutos). Para entrenar un modelo predictivo, necesitas que los datos tengan una frecuencia horaria estricta y aplicar un suavizado exponencial que le dé más peso a las observaciones recientes frente a las antiguas.
+
+Tu Misión:
+Escribe una función llamada suavizar_carga_servidor(df, span_ewma) que realice lo siguiente:
+
+ - Reciba un DataFrame con las columnas timestamp (string) y cpu_load (float).
+
+ - Convierta la columna timestamp a formato datetime y establézcala como el índice del DataFrame.
+
+ - Utilice el método .resample('H') para agrupar los datos por hora, calculando el promedio (.mean()) de la carga de CPU para esa hora. Si quedan horas sin datos, rellénelas con el método de propagación hacia adelante (ffill).
+
+ - Cree una nueva columna llamada load_ewma calculando la Media Móvil Exponencial (utilizando el método .ewm(span=span_ewma).mean()) sobre la carga horaria.
+
+ - Devuelva el DataFrame resultante con el índice temporal y las dos columnas numéricas.
